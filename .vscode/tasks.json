@@ -22,11 +22,10 @@
             "problemMatcher": []
         },
         {
-            "label": "POST: template",
+            "label": "POST: generate",
             "type": "process",
             "command": "python",
             "args": [
-                "-c",
                 "${workspaceFolder}/_scripts/generate.py",
                 "${workspaceFolder}"
             ],
