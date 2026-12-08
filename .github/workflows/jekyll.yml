@@ -1,9 +1,17 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
+# This GitHub Actions workflow builds and deploys the Jekyll site to GitHub
+# Pages.
+#
+# - Triggers on pushes to `master` or manual runs from Actions.
+# - Gives the workflow permission to read repository contents and deploy Pages.
+# - Ensures only one Pages deployment runs at a time without cancelling active
+#   deployments.
+# - The `build` job:
+#   - Checks out the repository.
+#   - Configures GitHub Pages and determines the site base path.
+#   - Installs Ruby 3.4 and Gem dependencies.
+#   - Builds the site with `bundle exec jekyll build` in production mode.
+#   - Uploads the generated `_site` directory as a Pages artifact.
+# - The `deploy` job deploys that artifact to the `github-pages` environment.
 name: Deploy Jekyll site to Pages
 
 on:
@@ -19,8 +27,9 @@ permissions:
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Allow only one concurrent deployment, skipping runs queued between the run
+# in-progress and latest queued. However, do NOT cancel in-progress runs as we
+# want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
