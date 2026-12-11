@@ -7,7 +7,10 @@ layouts_dir: _layouts
 data_dir: _data
 includes_dir: _includes
 sass:
+  quiet_deps: true
   sass_dir: _sass
+  silence_deprecations:
+    - import
   style: compressed
 collections:
   posts:
