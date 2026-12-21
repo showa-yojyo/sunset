@@ -58,7 +58,7 @@ Place posts as Markdown files in `_posts/YYYY/MM/` using the following format.
 ```md
 ---
 date: YYYY-MM-DD 23:59:59 +0900
-title: N 日目（WATHER）TITLE
+title: N 日目（WEATHER）TITLE
 ---
 
 Body
